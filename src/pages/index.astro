@@ -4,6 +4,7 @@ import PublicLayout from '../layouts/PublicLayout.astro';
 import CartDrawer from '../components/CartDrawer.astro';
 import QuickOrderView from '../components/QuickOrderView.astro';
 import StyledMenuView from '../components/StyledMenuView.astro';
+import ChristmasTheme from '../components/ChristmasTheme.astro';
 import { getCategories, getPublicProducts, getDailySpecials, fallbackCategories, fallbackDailySpecials, normalizeCanonicalDishName } from '../lib/db.js';
 import { fetchLiveSanitizedPlatos } from './api/platos/[...action].js';
 import { getLiveSpecialsFromNeon } from '../lib/neon.js';
@@ -192,6 +193,7 @@ const formatPrice = (val) => {
 ---
 
 <PublicLayout title="San Parrilla | Menú Digital & Brasas">
+  <ChristmasTheme />
   <!-- Hero Section -->
   <section class="w-full relative overflow-hidden border-b border-parrilla-border bg-gradient-to-b from-slate-100/60 to-parrilla-dark">
     <!-- Background Image with Soft Light Warm Overlay -->

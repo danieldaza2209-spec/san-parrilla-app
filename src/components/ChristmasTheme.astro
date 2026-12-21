@@ -1,0 +1,332 @@
+---
+/**
+ * ChristmasTheme.astro
+ * Efectos visuales navideños exclusivos para la vista del cliente (index.astro).
+ * Para desactivar en enero: simplemente elimina <ChristmasTheme /> en src/pages/index.astro.
+ */
+---
+
+<!-- 1. Canvas de nieve cayendo (ligero, no bloquea clics ni scroll) -->
+<canvas
+  id="christmas-snow-canvas"
+  aria-hidden="true"
+  class="fixed inset-0 w-full h-full pointer-events-none z-50"
+></canvas>
+
+<!-- 2. Guirnalda sutil de luces navideñas cálidas debajo del header -->
+<div class="christmas-lights-bar" aria-hidden="true">
+  <span class="xmas-bulb bulb-gold"></span>
+  <span class="xmas-bulb bulb-red"></span>
+  <span class="xmas-bulb bulb-green"></span>
+  <span class="xmas-bulb bulb-warm"></span>
+  <span class="xmas-bulb bulb-red"></span>
+  <span class="xmas-bulb bulb-gold"></span>
+  <span class="xmas-bulb bulb-green"></span>
+  <span class="xmas-bulb bulb-warm"></span>
+  <span class="xmas-bulb bulb-red"></span>
+  <span class="xmas-bulb bulb-gold"></span>
+  <span class="xmas-bulb bulb-green"></span>
+  <span class="xmas-bulb bulb-warm"></span>
+  <span class="xmas-bulb bulb-red"></span>
+  <span class="xmas-bulb bulb-gold"></span>
+  <span class="xmas-bulb bulb-green"></span>
+  <span class="xmas-bulb bulb-warm"></span>
+</div>
+
+<!-- 2b. Línea vertical sutil de luces cayendo por el borde derecho -->
+<div class="christmas-lights-right" aria-hidden="true">
+  <span class="xmas-bulb-v bulb-red"></span>
+  <span class="xmas-bulb-v bulb-gold"></span>
+  <span class="xmas-bulb-v bulb-green"></span>
+  <span class="xmas-bulb-v bulb-warm"></span>
+  <span class="xmas-bulb-v bulb-red"></span>
+  <span class="xmas-bulb-v bulb-gold"></span>
+  <span class="xmas-bulb-v bulb-green"></span>
+  <span class="xmas-bulb-v bulb-warm"></span>
+  <span class="xmas-bulb-v bulb-red"></span>
+  <span class="xmas-bulb-v bulb-gold"></span>
+  <span class="xmas-bulb-v bulb-green"></span>
+  <span class="xmas-bulb-v bulb-warm"></span>
+</div>
+
+<style is:global>
+  /* Guirnalda de luces navideñas fija en la parte superior */
+  .christmas-lights-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 60;
+    overflow: hidden;
+    background: linear-gradient(to bottom, rgba(22, 101, 52, 0.12), transparent);
+  }
+
+  .xmas-bulb {
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    margin-top: 2px;
+    opacity: 0.85;
+    animation: xmas-twinkle 2.6s ease-in-out infinite;
+  }
+
+  .xmas-bulb:nth-child(2n) {
+    animation-delay: 0.7s;
+  }
+
+  .xmas-bulb:nth-child(3n) {
+    animation-delay: 1.4s;
+  }
+
+  .xmas-bulb:nth-child(4n) {
+    animation-delay: 2.0s;
+  }
+
+  /* Guirnalda vertical sutil en el borde derecho (pensada para móvil y escritorio) */
+  .christmas-lights-right {
+    position: fixed;
+    top: 16px;
+    right: 0;
+    bottom: 0;
+    width: 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding-right: 2px;
+    pointer-events: none;
+    z-index: 60;
+    overflow: hidden;
+    background: linear-gradient(to left, rgba(22, 101, 52, 0.08), transparent);
+  }
+
+  .xmas-bulb-v {
+    width: 6px;
+    height: 8px;
+    border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+    opacity: 0.82;
+    animation: xmas-twinkle 2.8s ease-in-out infinite;
+  }
+
+  .xmas-bulb-v:nth-child(2n) {
+    animation-delay: 0.8s;
+  }
+
+  .xmas-bulb-v:nth-child(3n) {
+    animation-delay: 1.5s;
+  }
+
+  .xmas-bulb-v:nth-child(4n) {
+    animation-delay: 2.1s;
+  }
+
+  @media (min-width: 640px) {
+    .christmas-lights-right {
+      width: 14px;
+      padding-right: 3px;
+    }
+    .xmas-bulb-v {
+      width: 7px;
+      height: 10px;
+    }
+  }
+
+  .bulb-gold {
+    background: #f59e0b;
+    box-shadow: 0 0 8px 2px rgba(245, 158, 11, 0.65);
+  }
+
+  .bulb-red {
+    background: #ef4444;
+    box-shadow: 0 0 8px 2px rgba(239, 68, 68, 0.6);
+  }
+
+  .bulb-green {
+    background: #22c55e;
+    box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.55);
+  }
+
+  .bulb-warm {
+    background: #fef08a;
+    box-shadow: 0 0 9px 2px rgba(254, 240, 138, 0.75);
+  }
+
+  @keyframes xmas-twinkle {
+    0%, 100% {
+      opacity: 0.95;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(0.88);
+    }
+  }
+
+  /* Toque sutil de nieve acumulada en la parte superior de los recuadros del menú */
+  #menu-carta .bg-white.rounded-xl,
+  #menu-carta .bg-white.rounded-2xl {
+    position: relative;
+  }
+
+  #menu-carta .bg-white.rounded-xl::before,
+  #menu-carta .bg-white.rounded-2xl::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 4px;
+    right: 4px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23eff6ff'/%3E%3Cstop offset='100%25' stop-color='%23dbeafe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,8 C10,1 22,1 32,7 C40,12 52,2 64,6 C76,10 88,1 102,6 C114,10 128,2 140,8 L140,13 C133,16 127,11 120,15 C113,19 107,12 98,14 C90,16 84,19 76,14 C68,10 61,18 52,15 C44,12 37,18 28,14 C19,11 11,17 0,13 Z' fill='url(%23sg)' stroke='%2393c5fd' stroke-width='1.1'/%3E%3C/svg%3E");
+    background-size: 140px 18px;
+    background-repeat: repeat-x;
+    filter: drop-shadow(0 2px 2px rgba(59, 130, 246, 0.22));
+  }
+
+  /* Gorrito de Navidad sobre el logo del header */
+  .xmas-logo-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .xmas-santa-hat {
+    position: absolute;
+    top: -15px;
+    left: -9px;
+    width: 34px;
+    height: 28px;
+    pointer-events: none;
+    transform: rotate(-18deg);
+    z-index: 10;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+  }
+
+  /* Badge discreto de Felices Fiestas */
+  .xmas-festive-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #fef2f2 0%, #fffbeb 100%);
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(185, 28, 28, 0.08);
+    margin-bottom: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-bulb,
+    .xmas-bulb-v {
+      animation: none;
+    }
+    #christmas-snow-canvas {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    // 1. Colocar gorrito de Navidad sobre el logo del header
+    const logoImg = document.querySelector('header img[src="/logo.png"]');
+    if (logoImg && logoImg.parentElement && !logoImg.parentElement.querySelector('.xmas-santa-hat')) {
+      const wrap = document.createElement('span');
+      wrap.className = 'xmas-logo-wrap';
+      logoImg.parentElement.insertBefore(wrap, logoImg);
+      wrap.appendChild(logoImg);
+
+      const hat = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      hat.setAttribute('viewBox', '0 0 64 52');
+      hat.setAttribute('class', 'xmas-santa-hat');
+      hat.setAttribute('aria-hidden', 'true');
+      hat.innerHTML = `
+        <path d="M10 38 C14 14, 34 6, 52 18 C44 16, 40 24, 46 34 Z" fill="#dc2626"/>
+        <path d="M10 38 C18 22, 34 14, 48 20 C36 16, 22 24, 18 38 Z" fill="#b91c1c" opacity="0.35"/>
+        <rect x="6" y="34" width="42" height="10" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+        <circle cx="53" cy="20" r="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      `;
+      wrap.appendChild(hat);
+    }
+
+    // 2. Insertar badge discreto de "¡Felices Fiestas!" sobre el título principal
+    const heroTitle = document.querySelector('main h1');
+    if (heroTitle && heroTitle.parentElement && !heroTitle.parentElement.querySelector('.xmas-festive-badge')) {
+      const badge = document.createElement('div');
+      badge.className = 'xmas-festive-badge';
+      badge.innerHTML = '<span>🎄</span><span>¡Felices Fiestas!</span><span>❄️</span>';
+      heroTitle.parentElement.insertBefore(badge, heroTitle);
+    }
+
+    // 3. Efecto ligero de nieve cayendo en Canvas
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const canvas = document.getElementById('christmas-snow-canvas') as HTMLCanvasElement | null;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const flakeCount = width < 640 ? 28 : 48;
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.4 + 1.2,
+      speedY: Math.random() * 0.8 + 0.4,
+      drift: Math.random() * 0.6 - 0.3,
+      phase: Math.random() * Math.PI * 2,
+      alpha: Math.random() * 0.5 + 0.35,
+    }));
+
+    let animId = 0;
+    function draw() {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        f.y += f.speedY;
+        f.phase += 0.015;
+        f.x += f.drift + Math.sin(f.phase) * 0.35;
+
+        if (f.y > height + 6) {
+          f.y = -6;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 6) f.x = -6;
+        if (f.x < -6) f.x = width + 6;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r + 0.4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(147, 197, 253, ${Math.min(0.85, f.alpha + 0.15)})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(96, 165, 250, ${Math.min(0.75, f.alpha + 0.1)})`;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+      animId = requestAnimationFrame(draw);
+    }
+
+    const onResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    draw();
+
+    window.addEventListener('beforeunload', () => cancelAnimationFrame(animId));
+  })();
+</script>
