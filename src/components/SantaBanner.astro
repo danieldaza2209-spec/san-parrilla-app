@@ -1,72 +1,134 @@
 ---
 /**
  * SantaBanner.astro
- * Banner navideño de prueba con Papá Noel animado diciendo "jo jo jo jo".
+ * Banner navideño animado con Papá Noel, oso polar, pingüinos y duendes elfos
+ * moviéndose y sonriendo al ritmo de "jo jo jo jo".
+ * Paleta:
+ *   Hunter Green:  #386641
+ *   Sage Green:    #6a994e
+ *   Yellow Green:  #a7c957
+ *   Vanilla Cream: #f2e8cf
+ *   Blushed Brick: #bc4749
  */
 ---
 
 <section
   id="santa-christmas-banner"
   aria-label="Saludo navideño de San Parrilla"
-  class="santa-banner relative w-full overflow-hidden border-b-2 border-amber-400/70 shadow-lg"
+  class="santa-banner relative w-full overflow-hidden border-b-4 shadow-lg"
 >
-  <!-- Destellos sutiles de fondo -->
+  <!-- Destellos y copos con la paleta -->
   <div class="santa-sparkles" aria-hidden="true">
     <span class="sparkle s1">✦</span>
     <span class="sparkle s2">❄</span>
     <span class="sparkle s3">✦</span>
     <span class="sparkle s4">❄</span>
     <span class="sparkle s5">★</span>
-    <span class="sparkle s6">✦</span>
+    <span class="sparkle s6">❄</span>
   </div>
 
-  <div class="relative z-10 max-w-5xl mx-auto px-4 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-center sm:text-left">
-    <!-- Papá Noel animado -->
-    <div class="santa-avatar-wrap flex-shrink-0" aria-hidden="true">
-      <div class="santa-avatar">
-        <span class="santa-emoji">🎅</span>
+  <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex flex-col items-center justify-center gap-3 text-center">
+    <!-- Escena animada: Duendes, Pingüino, Papá Noel, Oso Polar, Pingüino -->
+    <div class="crew-stage flex items-end justify-center gap-2 sm:gap-4" aria-hidden="true">
+      <!-- Duende Elfo 1 -->
+      <div class="char-wrap char-elf-1">
+        <div class="char-badge char-elf">
+          <span class="char-emoji">🧝</span>
+          <span class="char-smile">😄</span>
+        </div>
+        <span class="char-label">Elfo</span>
       </div>
-      <!-- Globo de texto con animación JO JO JO JO -->
-      <div class="jo-bubble" aria-hidden="true">
-        <span class="jo-word jo-1">jo</span>
-        <span class="jo-word jo-2">jo</span>
-        <span class="jo-word jo-3">jo</span>
-        <span class="jo-word jo-4">jo</span>
+
+      <!-- Pingüino 1 -->
+      <div class="char-wrap char-penguin-1">
+        <div class="char-badge char-penguin">
+          <span class="char-emoji">🐧</span>
+          <span class="char-smile">😊</span>
+        </div>
+        <span class="char-label">Pingüino</span>
       </div>
+
+      <!-- Papá Noel (Centro, protagonista) -->
+      <div class="char-wrap char-santa-main">
+        <div class="jo-bubble">
+          <span class="jo-word jo-1">jo</span>
+          <span class="jo-word jo-2">jo</span>
+          <span class="jo-word jo-3">jo</span>
+          <span class="jo-word jo-4">jo</span>
+        </div>
+        <div class="char-badge char-santa">
+          <span class="char-emoji-lg">🎅</span>
+          <span class="char-smile-lg">😁</span>
+        </div>
+        <span class="char-label char-label-main">Papá Noel</span>
+      </div>
+
+      <!-- Oso Polar -->
+      <div class="char-wrap char-bear">
+        <div class="char-badge char-polar">
+          <span class="char-emoji">🐻‍❄️</span>
+          <span class="char-smile">😄</span>
+        </div>
+        <span class="char-label">Oso Polar</span>
+      </div>
+
+      <!-- Pingüino 2 -->
+      <div class="char-wrap char-penguin-2">
+        <div class="char-badge char-penguin">
+          <span class="char-emoji">🐧</span>
+          <span class="char-smile">😊</span>
+        </div>
+        <span class="char-label">Pingüino</span>
+      </div>
+
+      <!-- Duende Elfo 2 -->
+      <div class="char-wrap char-elf-2">
+        <div class="char-badge char-elf">
+          <span class="char-emoji">🧝‍♀️</span>
+          <span class="char-smile">😄</span>
+        </div>
+        <span class="char-label">Elfa</span>
+      </div>
+    </div>
+
+    <!-- Pastilla rítmica "JO JO JO JO!" -->
+    <div class="jo-pill" aria-hidden="true">
+      <span class="jo-beat b1">JO</span>
+      <span class="jo-dot">•</span>
+      <span class="jo-beat b2">JO</span>
+      <span class="jo-dot">•</span>
+      <span class="jo-beat b3">JO</span>
+      <span class="jo-dot">•</span>
+      <span class="jo-beat b4">JO!</span>
     </div>
 
     <!-- Mensaje festivo -->
-    <div class="flex flex-col items-center sm:items-start">
-      <div class="flex items-center gap-1.5 mb-1">
-        <span class="jo-pill">
-          <span class="jo-letter l1">J</span><span class="jo-letter l2">o</span>
-          <span class="jo-space">&nbsp;</span>
-          <span class="jo-letter l3">j</span><span class="jo-letter l4">o</span>
-          <span class="jo-space">&nbsp;</span>
-          <span class="jo-letter l5">j</span><span class="jo-letter l6">o</span>
-          <span class="jo-space">&nbsp;</span>
-          <span class="jo-letter l7">j</span><span class="jo-letter l8">o</span><span class="jo-letter l9">!</span>
-        </span>
-      </div>
-
-      <p class="font-display font-black text-base sm:text-xl md:text-2xl text-white tracking-tight leading-snug drop-shadow">
-        🎄 <span class="text-amber-300">San Parrilla</span> les desea una
-        <span class="text-amber-200 underline decoration-amber-400/70 decoration-2 underline-offset-4">Feliz Navidad</span>
-        y unas <span class="text-green-200">felices fiestas</span> 🎁
-      </p>
-    </div>
+    <p class="banner-message font-display font-black text-base sm:text-xl md:text-2xl tracking-tight leading-snug">
+      🎄 <span class="msg-brand">San Parrilla</span> les desea una
+      <span class="msg-highlight">Feliz Navidad</span>
+      y unas <span class="msg-fiestas">felices fiestas</span> 🎁
+    </p>
   </div>
 </section>
 
 <style>
+  /* Paleta exacta del usuario */
   .santa-banner {
+    --hunter-green: #386641;
+    --sage-green: #6a994e;
+    --yellow-green: #a7c957;
+    --vanilla-cream: #f2e8cf;
+    --blushed-brick: #bc4749;
+
     background:
-      radial-gradient(circle at 15% 20%, rgba(251, 191, 36, 0.25), transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(34, 197, 94, 0.22), transparent 45%),
-      linear-gradient(115deg, #7f1d1d 0%, #b91c1c 38%, #991b1b 70%, #14532d 100%);
-    padding-top: 10px;
+      radial-gradient(circle at 12% 20%, rgba(167, 201, 87, 0.25), transparent 42%),
+      radial-gradient(circle at 88% 80%, rgba(188, 71, 73, 0.30), transparent 45%),
+      linear-gradient(120deg, var(--hunter-green) 0%, var(--sage-green) 52%, var(--hunter-green) 100%);
+    border-bottom-color: var(--blushed-brick);
+    padding-top: 8px;
   }
 
+  /* Destellos sutiles */
   .santa-sparkles {
     position: absolute;
     inset: 0;
@@ -76,145 +138,285 @@
 
   .sparkle {
     position: absolute;
-    color: rgba(253, 224, 71, 0.75);
-    font-size: 14px;
-    animation: sparkle-twinkle 2.6s ease-in-out infinite;
+    font-size: 13px;
+    color: var(--vanilla-cream);
+    animation: sparkle-twinkle 1.6s ease-in-out infinite;
   }
 
-  .s1 { top: 14%; left: 6%; animation-delay: 0s; }
-  .s2 { top: 68%; left: 12%; color: rgba(255,255,255,0.65); animation-delay: 0.7s; }
-  .s3 { top: 20%; right: 8%; animation-delay: 1.2s; }
-  .s4 { top: 72%; right: 14%; color: rgba(255,255,255,0.65); animation-delay: 1.8s; }
-  .s5 { top: 18%; left: 48%; font-size: 11px; animation-delay: 0.4s; }
-  .s6 { top: 74%; left: 55%; font-size: 11px; animation-delay: 1.5s; }
+  .s1 { top: 14%; left: 5%; color: var(--yellow-green); animation-delay: 0s; }
+  .s2 { top: 72%; left: 10%; color: var(--vanilla-cream); animation-delay: 0.4s; }
+  .s3 { top: 16%; right: 6%; color: var(--yellow-green); animation-delay: 0.8s; }
+  .s4 { top: 70%; right: 10%; color: var(--vanilla-cream); animation-delay: 1.2s; }
+  .s5 { top: 12%; left: 26%; color: var(--blushed-brick); animation-delay: 0.2s; }
+  .s6 { top: 12%; right: 26%; color: var(--vanilla-cream); animation-delay: 1.0s; }
 
   @keyframes sparkle-twinkle {
-    0%, 100% { opacity: 0.3; transform: scale(0.85) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1.25) rotate(15deg); }
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.25); }
   }
 
-  /* Avatar Papá Noel */
-  .santa-avatar-wrap {
+  /* Escenario de personajes */
+  .crew-stage {
+    padding-top: 14px;
+    flex-wrap: nowrap;
+  }
+
+  .char-wrap {
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding-right: 4px;
-  }
-
-  .santa-avatar {
-    width: 68px;
-    height: 68px;
-    border-radius: 9999px;
-    background: linear-gradient(145deg, #fff7ed, #fde68a);
-    border: 3px solid #fbbf24;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(251, 191, 36, 0.25);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: santa-laugh 1.3s ease-in-out infinite;
+    gap: 4px;
+    animation: crew-dance 1.6s ease-in-out infinite;
     transform-origin: center bottom;
   }
 
-  .santa-emoji {
-    font-size: 42px;
+  /* Sincronizados al ritmo de JO (cada 0.4s = 1.6s ciclo) */
+  .char-elf-1     { animation-delay: 0.0s; }
+  .char-penguin-1 { animation-delay: 0.4s; }
+  .char-santa-main { animation-delay: 0.0s; animation-name: santa-dance; }
+  .char-bear      { animation-delay: 0.8s; }
+  .char-penguin-2 { animation-delay: 1.2s; }
+  .char-elf-2     { animation-delay: 0.8s; }
+
+  .char-badge {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 14px rgba(56, 102, 65, 0.45);
+    border: 2.5px solid var(--vanilla-cream);
+    background: var(--vanilla-cream);
+  }
+
+  .char-elf {
+    border-color: var(--yellow-green);
+    background: var(--vanilla-cream);
+  }
+
+  .char-penguin {
+    border-color: var(--vanilla-cream);
+    background: var(--sage-green);
+  }
+
+  .char-polar {
+    border-color: var(--blushed-brick);
+    background: var(--vanilla-cream);
+  }
+
+  .char-santa {
+    width: 62px;
+    height: 62px;
+    border-width: 3px;
+    border-color: var(--yellow-green);
+    background: var(--blushed-brick);
+    box-shadow: 0 6px 18px rgba(56, 102, 65, 0.55), 0 0 0 4px rgba(242, 232, 207, 0.35);
+  }
+
+  .char-emoji {
+    font-size: 26px;
     line-height: 1;
-    display: inline-block;
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
   }
 
-  @keyframes santa-laugh {
+  .char-emoji-lg {
+    font-size: 38px;
+    line-height: 1;
+  }
+
+  /* Sonrisa animada al ritmo */
+  .char-smile,
+  .char-smile-lg {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    font-size: 14px;
+    line-height: 1;
+    background: var(--vanilla-cream);
+    border: 1.5px solid var(--hunter-green);
+    border-radius: 9999px;
+    padding: 1px;
+    animation: smile-pulse 1.6s ease-in-out infinite;
+  }
+
+  .char-smile-lg {
+    font-size: 16px;
+    border-color: var(--blushed-brick);
+  }
+
+  .char-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--vanilla-cream);
+    letter-spacing: 0.02em;
+    opacity: 0.92;
+  }
+
+  .char-label-main {
+    color: var(--yellow-green);
+    font-size: 11px;
+  }
+
+  /* Animaciones de baile y sonrisa sincronizadas (1.6s) */
+  @keyframes crew-dance {
+    0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
+    25% { transform: translateY(-7px) rotate(5deg) scale(1.08); }
+    50% { transform: translateY(0) rotate(-5deg) scale(1); }
+    75% { transform: translateY(-6px) rotate(5deg) scale(1.07); }
+  }
+
+  @keyframes santa-dance {
     0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
-    20% { transform: translateY(-6px) rotate(4deg) scale(1.06); }
-    40% { transform: translateY(0) rotate(-4deg) scale(1.02); }
-    60% { transform: translateY(-5px) rotate(3deg) scale(1.05); }
-    80% { transform: translateY(0) rotate(-2deg) scale(1); }
+    25% { transform: translateY(-9px) rotate(3deg) scale(1.09); }
+    50% { transform: translateY(0) rotate(-3deg) scale(1.02); }
+    75% { transform: translateY(-8px) rotate(3deg) scale(1.08); }
   }
 
-  /* Globo flotante "jo jo jo jo" al lado de Santa */
+  @keyframes smile-pulse {
+    0%, 50%, 100% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.25) rotate(10deg); }
+    75% { transform: scale(1.22) rotate(-8deg); }
+  }
+
+  /* Globo flotante sobre Papá Noel */
   .jo-bubble {
     position: absolute;
-    top: -10px;
-    right: -18px;
-    background: #ffffff;
-    color: #b91c1c;
-    font-weight: 900;
-    font-size: 11px;
-    line-height: 1;
-    padding: 4px 8px;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--vanilla-cream);
+    border: 2px solid var(--blushed-brick);
     border-radius: 9999px;
-    border: 2px solid #fbbf24;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    white-space: nowrap;
+    padding: 2px 9px;
     display: flex;
-    gap: 2px;
-    animation: bubble-float 2.2s ease-in-out infinite;
+    gap: 3px;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(56, 102, 65, 0.35);
+    z-index: 5;
   }
 
   .jo-word {
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1.1;
     display: inline-block;
     animation: jo-pop 1.6s ease-in-out infinite;
   }
 
-  .jo-1 { animation-delay: 0s; color: #b91c1c; }
-  .jo-2 { animation-delay: 0.2s; color: #15803d; }
-  .jo-3 { animation-delay: 0.4s; color: #b91c1c; }
-  .jo-4 { animation-delay: 0.6s; color: #d97706; }
-
-  @keyframes bubble-float {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-4px) rotate(3deg); }
-  }
+  .jo-1 { color: var(--blushed-brick); animation-delay: 0.0s; }
+  .jo-2 { color: var(--hunter-green); animation-delay: 0.4s; }
+  .jo-3 { color: var(--blushed-brick); animation-delay: 0.8s; }
+  .jo-4 { color: var(--sage-green); animation-delay: 1.2s; }
 
   @keyframes jo-pop {
-    0%, 60%, 100% { transform: scale(1) translateY(0); }
-    20% { transform: scale(1.3) translateY(-2px); }
-    35% { transform: scale(0.95) translateY(0); }
+    0%, 30%, 100% { transform: scale(1) translateY(0); }
+    12% { transform: scale(1.35) translateY(-2px); }
   }
 
-  /* Pastilla animada de letras "Jo jo jo jo!" */
+  /* Pastilla rítmica "JO • JO • JO • JO!" */
   .jo-pill {
     display: inline-flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(253, 224, 71, 0.55);
+    gap: 6px;
+    background: var(--vanilla-cream);
+    border: 2px solid var(--blushed-brick);
     border-radius: 9999px;
-    padding: 2px 12px;
+    padding: 3px 14px;
+    box-shadow: 0 3px 10px rgba(56, 102, 65, 0.3);
+  }
+
+  .jo-beat {
     font-weight: 900;
     font-size: 13px;
-    letter-spacing: 0.04em;
-    color: #fef08a;
-    text-transform: uppercase;
-    backdrop-filter: blur(4px);
-  }
-
-  .jo-letter {
+    letter-spacing: 0.05em;
+    color: var(--hunter-green);
     display: inline-block;
-    animation: letter-wave 1.8s ease-in-out infinite;
+    animation: jo-beat-anim 1.6s ease-in-out infinite;
   }
 
-  .l1 { animation-delay: 0.00s; }
-  .l2 { animation-delay: 0.10s; }
-  .l3 { animation-delay: 0.22s; }
-  .l4 { animation-delay: 0.32s; }
-  .l5 { animation-delay: 0.44s; }
-  .l6 { animation-delay: 0.54s; }
-  .l7 { animation-delay: 0.66s; }
-  .l8 { animation-delay: 0.76s; }
-  .l9 { animation-delay: 0.88s; color: #ffffff; }
+  .jo-dot {
+    color: var(--sage-green);
+    font-weight: 900;
+    font-size: 12px;
+  }
 
-  @keyframes letter-wave {
-    0%, 55%, 100% { transform: translateY(0) scale(1); }
-    18% { transform: translateY(-4px) scale(1.18); color: #ffffff; }
-    34% { transform: translateY(0) scale(1); }
+  .b1 { animation-delay: 0.0s; }
+  .b2 { animation-delay: 0.4s; }
+  .b3 { animation-delay: 0.8s; }
+  .b4 { animation-delay: 1.2s; color: var(--blushed-brick); }
+
+  @keyframes jo-beat-anim {
+    0%, 30%, 100% { transform: scale(1) translateY(0); color: var(--hunter-green); }
+    12% { transform: scale(1.28) translateY(-2px); color: var(--blushed-brick); }
+  }
+
+  /* Mensaje principal */
+  .banner-message {
+    color: var(--vanilla-cream);
+    text-shadow: 0 2px 6px rgba(56, 102, 65, 0.55);
+  }
+
+  .msg-brand {
+    color: var(--yellow-green);
+  }
+
+  .msg-highlight {
+    color: var(--vanilla-cream);
+    border-bottom: 3px solid var(--blushed-brick);
+    padding-bottom: 1px;
+  }
+
+  .msg-fiestas {
+    color: var(--yellow-green);
+  }
+
+  /* Responsivo para móvil */
+  @media (min-width: 640px) {
+    .char-badge {
+      width: 52px;
+      height: 52px;
+    }
+    .char-santa {
+      width: 72px;
+      height: 72px;
+    }
+    .char-emoji {
+      font-size: 31px;
+    }
+    .char-emoji-lg {
+      font-size: 44px;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .char-label {
+      display: none;
+    }
+    .char-badge {
+      width: 38px;
+      height: 38px;
+    }
+    .char-santa {
+      width: 54px;
+      height: 54px;
+    }
+    .char-emoji {
+      font-size: 22px;
+    }
+    .char-emoji-lg {
+      font-size: 34px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .sparkle,
-    .santa-avatar,
-    .jo-bubble,
+    .char-wrap,
+    .char-smile,
+    .char-smile-lg,
     .jo-word,
-    .jo-letter {
+    .jo-beat {
       animation: none;
     }
   }
