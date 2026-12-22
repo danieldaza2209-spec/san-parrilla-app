@@ -167,7 +167,15 @@
     }
   }
 
-  /* Toque sutil de nieve acumulada en la parte superior de los recuadros del menú */
+  /* Patrones irregulares de nieve acumulada para que cada recuadro luzca único */
+  :root {
+    --xmas-snow-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sg1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23eff6ff'/%3E%3Cstop offset='100%25' stop-color='%23dbeafe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,9 C14,0 28,2 40,8 C50,13 62,1 78,6 C94,11 106,3 122,7 C136,11 148,2 160,8 L160,13 C150,17 142,11 130,15 C118,19 108,10 95,14 C82,18 70,12 58,16 C45,20 35,11 22,15 C12,18 5,12 0,13 Z' fill='url(%23sg1)' stroke='%2393c5fd' stroke-width='1'/%3E%3C/svg%3E");
+    --xmas-snow-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sg2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23eff6ff'/%3E%3Cstop offset='100%25' stop-color='%23dbeafe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,10 C12,4 22,9 34,3 C48,0 60,11 76,5 C92,1 108,12 126,6 C142,2 156,10 180,7 L180,14 C166,18 152,12 138,17 C124,21 112,11 98,15 C84,19 72,12 58,18 C44,21 30,11 18,15 C8,18 4,13 0,14 Z' fill='url(%23sg2)' stroke='%2393c5fd' stroke-width='1'/%3E%3C/svg%3E");
+    --xmas-snow-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sg3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23eff6ff'/%3E%3Cstop offset='100%25' stop-color='%23dbeafe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,7 C18,1 32,10 48,4 C64,0 78,9 96,4 C112,1 128,8 150,5 L150,11 C138,15 124,10 112,14 C98,18 84,9 70,13 C56,17 42,10 28,14 C16,17 7,11 0,12 Z' fill='url(%23sg3)' stroke='%2393c5fd' stroke-width='1'/%3E%3C/svg%3E");
+    --xmas-snow-4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 21' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sg4' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23eff6ff'/%3E%3Cstop offset='100%25' stop-color='%23dbeafe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,11 C15,2 30,3 44,9 C58,13 74,0 90,6 C104,11 118,2 134,8 C148,12 158,3 170,9 L170,14 C156,19 144,12 130,16 C116,20 100,11 86,15 C70,19 56,12 42,17 C28,20 14,13 0,15 Z' fill='url(%23sg4)' stroke='%2393c5fd' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  /* Toque irregular de nieve acumulada en los recuadros del menú */
   #menu-carta .bg-white.rounded-xl,
   #menu-carta .bg-white.rounded-2xl {
     position: relative;
@@ -183,10 +191,98 @@
     height: 18px;
     pointer-events: none;
     z-index: 5;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 20' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='65%25' stop-color='%23eff6ff'/%3E%3Cstop offset='100%25' stop-color='%23dbeafe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,8 C10,1 22,1 32,7 C40,12 52,2 64,6 C76,10 88,1 102,6 C114,10 128,2 140,8 L140,13 C133,16 127,11 120,15 C113,19 107,12 98,14 C90,16 84,19 76,14 C68,10 61,18 52,15 C44,12 37,18 28,14 C19,11 11,17 0,13 Z' fill='url(%23sg)' stroke='%2393c5fd' stroke-width='1.1'/%3E%3C/svg%3E");
-    background-size: 140px 18px;
+    background-image: var(--xmas-snow-1);
+    background-size: 160px 18px;
     background-repeat: repeat-x;
+    background-position: 0 0;
     filter: drop-shadow(0 2px 2px rgba(59, 130, 246, 0.22));
+  }
+
+  #menu-carta .bg-white.rounded-xl:nth-child(4n+2)::before,
+  #menu-carta .bg-white.rounded-2xl:nth-child(4n+2)::before {
+    background-image: var(--xmas-snow-2);
+    background-size: 185px 19px;
+    background-position: -28px 0;
+    top: -9px;
+    height: 19px;
+  }
+
+  #menu-carta .bg-white.rounded-xl:nth-child(4n+3)::before,
+  #menu-carta .bg-white.rounded-2xl:nth-child(4n+3)::before {
+    background-image: var(--xmas-snow-3);
+    background-size: 145px 16px;
+    background-position: -52px 0;
+    top: -7px;
+    height: 16px;
+  }
+
+  #menu-carta .bg-white.rounded-xl:nth-child(4n)::before,
+  #menu-carta .bg-white.rounded-2xl:nth-child(4n)::before {
+    background-image: var(--xmas-snow-4);
+    background-size: 172px 18px;
+    background-position: -19px 0;
+    top: -8px;
+    height: 18px;
+  }
+
+  /* Nieve irregular en la línea que separa el header del hero */
+  header {
+    overflow: visible;
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -10px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 40;
+    background-image: var(--xmas-snow-2);
+    background-size: 210px 18px;
+    background-repeat: repeat-x;
+    background-position: -14px 0;
+    filter: drop-shadow(0 2px 3px rgba(59, 130, 246, 0.2));
+  }
+
+  /* Nieve irregular sobre "Ver Carta Completa" y "Pedir a Domicilio" */
+  main a[href="#menu-carta"],
+  main a[href*="wa.me/573183821787"] {
+    position: relative;
+    overflow: visible;
+  }
+
+  main a[href="#menu-carta"]::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 6px;
+    right: 6px;
+    height: 16px;
+    pointer-events: none;
+    z-index: 5;
+    background-image: var(--xmas-snow-4);
+    background-size: 150px 16px;
+    background-repeat: repeat-x;
+    background-position: -8px 0;
+    filter: drop-shadow(0 1px 2px rgba(59, 130, 246, 0.24));
+  }
+
+  main a[href*="wa.me/573183821787"]::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 8px;
+    right: 6px;
+    height: 15px;
+    pointer-events: none;
+    z-index: 5;
+    background-image: var(--xmas-snow-3);
+    background-size: 140px 15px;
+    background-repeat: repeat-x;
+    background-position: -34px 0;
+    filter: drop-shadow(0 1px 2px rgba(59, 130, 246, 0.22));
   }
 
   /* Gorrito de Navidad sobre el logo del header */
