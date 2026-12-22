@@ -363,20 +363,53 @@
     display: block;
   }
 
-  /* Efecto bolita de Navidad y estallido de nieve al tocar el botón "+" (.btn-add-cart) */
+  /* Efecto bolita de Navidad lisa con ganchito y estallido de nieve de alto contraste al tocar "+" (.btn-add-cart) */
   .xmas-bauble-pop {
     position: relative;
-    background: radial-gradient(circle at 30% 30%, #fef08a 0%, #ef4444 45%, #b91c1c 100%) !important;
-    border-color: #fde047 !important;
+    overflow: visible !important;
+    background: radial-gradient(circle at 32% 28%, #fecaca 0%, #ef4444 38%, #dc2626 70%, #991b1b 100%) !important;
+    border-color: #fca5a5 !important;
     color: #ffffff !important;
-    box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.55), 0 4px 14px rgba(220, 38, 38, 0.45) !important;
-    animation: xmas-bauble-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: inset -2px -3px 6px rgba(127, 29, 29, 0.35), 0 4px 12px rgba(185, 28, 28, 0.45) !important;
+    animation: xmas-bauble-bounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Tapa dorada superior de la bolita */
+  .xmas-bauble-pop::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 6px;
+    border-radius: 2px 2px 1px 1px;
+    background: linear-gradient(to right, #d97706, #fde047, #b45309);
+    border: 1px solid #92400e;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  /* Ganchito / argolla dorada para colgar del árbol */
+  .xmas-bauble-pop::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    border: 1.5px solid #d97706;
+    background: transparent;
+    pointer-events: none;
+    z-index: 5;
   }
 
   @keyframes xmas-bauble-bounce {
     0% { transform: scale(1); }
-    35% { transform: scale(1.28) rotate(-8deg); }
-    65% { transform: scale(0.95) rotate(5deg); }
+    35% { transform: scale(1.24) rotate(-6deg); }
+    65% { transform: scale(0.96) rotate(4deg); }
     100% { transform: scale(1) rotate(0deg); }
   }
 
@@ -388,21 +421,23 @@
     z-index: 9999;
     user-select: none;
     line-height: 1;
+    font-weight: 800;
+    text-shadow: 0 1px 3px rgba(15, 23, 42, 0.35), 0 0 2px rgba(255, 255, 255, 0.9);
     will-change: transform, opacity;
-    animation: xmas-burst-fly 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: xmas-burst-fly 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   @keyframes xmas-burst-fly {
     0% {
       opacity: 1;
-      transform: translate(-50%, -50%) translate(0, 0) scale(0.6) rotate(0deg);
+      transform: translate(-50%, -50%) translate(0, 0) scale(0.75) rotate(0deg);
     }
     70% {
-      opacity: 0.9;
+      opacity: 0.95;
     }
     100% {
       opacity: 0;
-      transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--rot));
+      transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.15) rotate(var(--rot));
     }
   }
 
@@ -552,9 +587,9 @@
     window.addEventListener('resize', onResize, { passive: true });
     draw();
 
-    // 4. Estallido de nieve y efecto bolita de Navidad al tocar el botón "+" (.btn-add-cart)
+    // 4. Estallido de nieve de alto contraste y bolita de Navidad lisa con ganchito al tocar "+" (.btn-add-cart)
     const burstSymbols = ['❄', '✦', '•', '❄', '•', '✦', '❄', '•'];
-    const burstColors = ['#60a5fa', '#f59e0b', '#93c5fd', '#ef4444', '#bfdbfe', '#fde047', '#3b82f6', '#ffffff'];
+    const burstColors = ['#1d4ed8', '#b45309', '#0284c7', '#dc2626', '#1e40af', '#d97706', '#0369a1', '#b91c1c'];
     document.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
       const btn = target?.closest('.btn-add-cart') as HTMLElement | null;
@@ -563,7 +598,7 @@
       btn.classList.remove('xmas-bauble-pop');
       void btn.offsetWidth;
       btn.classList.add('xmas-bauble-pop');
-      setTimeout(() => btn.classList.remove('xmas-bauble-pop'), 520);
+      setTimeout(() => btn.classList.remove('xmas-bauble-pop'), 580);
 
       const rect = btn.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
@@ -574,18 +609,18 @@
         p.className = 'xmas-burst-particle';
         p.textContent = burstSymbols[i];
         const angle = (Math.PI * 2 * i) / burstSymbols.length + (Math.random() - 0.5) * 0.45;
-        const dist = 28 + Math.random() * 26;
+        const dist = 30 + Math.random() * 28;
         const dx = Math.cos(angle) * dist;
         const dy = Math.sin(angle) * dist - 6;
         p.style.left = `${cx}px`;
         p.style.top = `${cy}px`;
-        p.style.fontSize = `${10 + Math.random() * 6}px`;
+        p.style.fontSize = `${13 + Math.random() * 7}px`;
         p.style.color = burstColors[i % burstColors.length];
         p.style.setProperty('--dx', `${dx.toFixed(1)}px`);
         p.style.setProperty('--dy', `${dy.toFixed(1)}px`);
         p.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 180)}deg`);
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 700);
+        setTimeout(() => p.remove(), 740);
       }
     });
 
