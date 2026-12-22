@@ -12,6 +12,13 @@
  */
 ---
 
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+  rel="stylesheet"
+/>
+
 <section
   id="santa-christmas-banner"
   aria-label="Saludo navideño de San Parrilla"
@@ -20,12 +27,12 @@
   <!-- Destellos finos de fondo -->
   <div class="banner-stars" aria-hidden="true">
     <svg viewBox="0 0 1200 180" preserveAspectRatio="none" class="w-full h-full">
-      <circle cx="90" cy="36" r="2" fill="#f2e8cf" opacity="0.55" class="tw t1" />
-      <circle cx="190" cy="70" r="1.5" fill="#a7c957" opacity="0.65" class="tw t2" />
-      <circle cx="310" cy="28" r="2.2" fill="#f2e8cf" opacity="0.45" class="tw t3" />
-      <circle cx="890" cy="30" r="2" fill="#f2e8cf" opacity="0.55" class="tw t2" />
-      <circle cx="1010" cy="64" r="1.8" fill="#a7c957" opacity="0.6" class="tw t1" />
-      <circle cx="1120" cy="40" r="2.2" fill="#f2e8cf" opacity="0.5" class="tw t3" />
+      <circle cx="90" cy="36" r="2.2" fill="#bc4749" opacity="0.35" class="tw t1" />
+      <circle cx="190" cy="70" r="1.8" fill="#6a994e" opacity="0.45" class="tw t2" />
+      <circle cx="310" cy="28" r="2.4" fill="#386641" opacity="0.28" class="tw t3" />
+      <circle cx="890" cy="30" r="2.2" fill="#bc4749" opacity="0.35" class="tw t2" />
+      <circle cx="1010" cy="64" r="2" fill="#6a994e" opacity="0.45" class="tw t1" />
+      <circle cx="1120" cy="40" r="2.4" fill="#386641" opacity="0.28" class="tw t3" />
     </svg>
   </div>
 
@@ -42,7 +49,7 @@
     </div>
 
     <!-- Mensaje principal elegante (sin emojis) -->
-    <p class="banner-title font-display font-bold text-lg sm:text-2xl tracking-tight leading-snug">
+    <p class="banner-title font-bold text-2xl sm:text-3xl tracking-tight leading-snug">
       <span class="title-brand">San Parrilla</span> les desea una
       <span class="title-accent">Feliz Navidad</span>
       y unas <span class="title-soft">felices fiestas</span>
@@ -58,18 +65,17 @@
         role="img"
         aria-label="Papá Noel, un oso polar, dos pingüinos y dos elfos de cuerpo completo juntos celebrando la Navidad"
       >
-        <!-- Suelo nevado curvo (Vanilla Cream) -->
+        <!-- Suelo nevado curvo (contraste suave sobre fondo Vanilla Cream) -->
         <path
           d="M0 165 Q190 142 380 156 T760 165 L760 190 L0 190 Z"
-          fill="#f2e8cf"
-          opacity="0.96"
+          fill="#e7d9ba"
         />
         <!-- Línea sutil decorativa sobre la nieve -->
         <path
           d="M60 165 Q240 150 380 160 T700 166"
-          stroke="#a7c957"
+          stroke="#bc4749"
           stroke-width="2"
-          opacity="0.45"
+          opacity="0.35"
         />
 
         <!-- Sombra suave conjunta debajo de todo el grupo -->
@@ -279,9 +285,11 @@
     --blushed-brick: #bc4749;
 
     background:
-      radial-gradient(circle at 50% 0%, rgba(167, 201, 87, 0.22), transparent 55%),
-      linear-gradient(180deg, var(--hunter-green) 0%, #2f5737 55%, var(--sage-green) 100%);
-    border-bottom-color: var(--blushed-brick);
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.55), transparent 58%),
+      radial-gradient(circle at 10% 80%, rgba(167, 201, 87, 0.16), transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(188, 71, 73, 0.14), transparent 40%),
+      linear-gradient(180deg, #faf3e3 0%, var(--vanilla-cream) 100%);
+    border-bottom-color: var(--hunter-green);
     padding-top: 8px;
   }
 
@@ -298,26 +306,26 @@
   .t3 { animation-delay: 1.8s; }
 
   @keyframes star-twinkle {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 0.95; }
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.85; }
   }
 
-  /* Tipografía elegante "Jo · jo · jo · jo" */
+  /* Tipografía navideña "Jo · jo · jo · jo" */
   .jo-ribbon {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 3px 16px;
+    padding: 3px 18px;
     border-radius: 9999px;
-    background: rgba(242, 232, 207, 0.14);
-    border: 1px solid rgba(242, 232, 207, 0.4);
+    background: var(--blushed-brick);
+    border: 1.5px solid var(--hunter-green);
+    box-shadow: 0 2px 8px rgba(56, 102, 65, 0.18);
   }
 
   .jo-item {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-style: italic;
+    font-family: 'Mountains of Christmas', 'Playfair Display', Georgia, serif;
     font-weight: 700;
-    font-size: 14px;
+    font-size: 18px;
     letter-spacing: 0.06em;
     color: var(--vanilla-cream);
     display: inline-block;
@@ -339,24 +347,26 @@
     18% { transform: translateY(-3px); color: var(--yellow-green); }
   }
 
-  /* Mensaje principal */
+  /* Mensaje principal con tipografía navideña elegante */
   .banner-title {
-    color: var(--vanilla-cream);
-    letter-spacing: -0.01em;
+    font-family: 'Mountains of Christmas', 'Playfair Display', Georgia, serif;
+    color: var(--hunter-green);
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
   }
 
   .title-brand {
-    color: var(--yellow-green);
+    color: var(--blushed-brick);
   }
 
   .title-accent {
-    color: var(--vanilla-cream);
-    border-bottom: 2.5px solid var(--blushed-brick);
+    color: var(--blushed-brick);
+    border-bottom: 2.5px solid var(--sage-green);
     padding-bottom: 1px;
   }
 
   .title-soft {
-    color: var(--yellow-green);
+    color: var(--sage-green);
   }
 
   /* Animación sutil y elegante del grupo completo */
