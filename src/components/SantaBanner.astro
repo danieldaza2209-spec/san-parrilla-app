@@ -1,9 +1,9 @@
 ---
 /**
  * SantaBanner.astro
- * Banner navideño animado con Papá Noel, oso polar, pingüinos y duendes elfos
- * moviéndose y sonriendo al ritmo de "jo jo jo jo".
- * Paleta:
+ * Banner navideño elegante con ilustración vectorial completa (sin emojis ni círculos).
+ * Todos los personajes de cuerpo completo juntos, compartiendo al ritmo de "Jo jo jo jo".
+ * Paleta exacta:
  *   Hunter Green:  #386641
  *   Sage Green:    #6a994e
  *   Yellow Green:  #a7c957
@@ -15,99 +15,257 @@
 <section
   id="santa-christmas-banner"
   aria-label="Saludo navideño de San Parrilla"
-  class="santa-banner relative w-full overflow-hidden border-b-4 shadow-lg"
+  class="santa-banner relative w-full overflow-hidden border-b-4 shadow-md"
 >
-  <!-- Destellos y copos con la paleta -->
-  <div class="santa-sparkles" aria-hidden="true">
-    <span class="sparkle s1">✦</span>
-    <span class="sparkle s2">❄</span>
-    <span class="sparkle s3">✦</span>
-    <span class="sparkle s4">❄</span>
-    <span class="sparkle s5">★</span>
-    <span class="sparkle s6">❄</span>
+  <!-- Destellos finos de fondo -->
+  <div class="banner-stars" aria-hidden="true">
+    <svg viewBox="0 0 1200 180" preserveAspectRatio="none" class="w-full h-full">
+      <circle cx="90" cy="36" r="2" fill="#f2e8cf" opacity="0.55" class="tw t1" />
+      <circle cx="190" cy="70" r="1.5" fill="#a7c957" opacity="0.65" class="tw t2" />
+      <circle cx="310" cy="28" r="2.2" fill="#f2e8cf" opacity="0.45" class="tw t3" />
+      <circle cx="890" cy="30" r="2" fill="#f2e8cf" opacity="0.55" class="tw t2" />
+      <circle cx="1010" cy="64" r="1.8" fill="#a7c957" opacity="0.6" class="tw t1" />
+      <circle cx="1120" cy="40" r="2.2" fill="#f2e8cf" opacity="0.5" class="tw t3" />
+    </svg>
   </div>
 
-  <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-5 flex flex-col items-center justify-center gap-3 text-center">
-    <!-- Escena animada: Duendes, Pingüino, Papá Noel, Oso Polar, Pingüino -->
-    <div class="crew-stage flex items-end justify-center gap-2 sm:gap-4" aria-hidden="true">
-      <!-- Duende Elfo 1 -->
-      <div class="char-wrap char-elf-1">
-        <div class="char-badge char-elf">
-          <span class="char-emoji">🧝</span>
-          <span class="char-smile">😄</span>
-        </div>
-        <span class="char-label">Elfo</span>
-      </div>
-
-      <!-- Pingüino 1 -->
-      <div class="char-wrap char-penguin-1">
-        <div class="char-badge char-penguin">
-          <span class="char-emoji">🐧</span>
-          <span class="char-smile">😊</span>
-        </div>
-        <span class="char-label">Pingüino</span>
-      </div>
-
-      <!-- Papá Noel (Centro, protagonista) -->
-      <div class="char-wrap char-santa-main">
-        <div class="jo-bubble">
-          <span class="jo-word jo-1">jo</span>
-          <span class="jo-word jo-2">jo</span>
-          <span class="jo-word jo-3">jo</span>
-          <span class="jo-word jo-4">jo</span>
-        </div>
-        <div class="char-badge char-santa">
-          <span class="char-emoji-lg">🎅</span>
-          <span class="char-smile-lg">😁</span>
-        </div>
-        <span class="char-label char-label-main">Papá Noel</span>
-      </div>
-
-      <!-- Oso Polar -->
-      <div class="char-wrap char-bear">
-        <div class="char-badge char-polar">
-          <span class="char-emoji">🐻‍❄️</span>
-          <span class="char-smile">😄</span>
-        </div>
-        <span class="char-label">Oso Polar</span>
-      </div>
-
-      <!-- Pingüino 2 -->
-      <div class="char-wrap char-penguin-2">
-        <div class="char-badge char-penguin">
-          <span class="char-emoji">🐧</span>
-          <span class="char-smile">😊</span>
-        </div>
-        <span class="char-label">Pingüino</span>
-      </div>
-
-      <!-- Duende Elfo 2 -->
-      <div class="char-wrap char-elf-2">
-        <div class="char-badge char-elf">
-          <span class="char-emoji">🧝‍♀️</span>
-          <span class="char-smile">😄</span>
-        </div>
-        <span class="char-label">Elfa</span>
-      </div>
+  <div class="relative z-10 max-w-5xl mx-auto px-4 pt-4 pb-3 flex flex-col items-center text-center gap-2">
+    <!-- Etiqueta superior elegante con ritmo Jo jo jo jo -->
+    <div class="jo-ribbon" aria-hidden="true">
+      <span class="jo-item j1">Jo</span>
+      <span class="jo-sep">&middot;</span>
+      <span class="jo-item j2">jo</span>
+      <span class="jo-sep">&middot;</span>
+      <span class="jo-item j3">jo</span>
+      <span class="jo-sep">&middot;</span>
+      <span class="jo-item j4">jo</span>
     </div>
 
-    <!-- Pastilla rítmica "JO JO JO JO!" -->
-    <div class="jo-pill" aria-hidden="true">
-      <span class="jo-beat b1">JO</span>
-      <span class="jo-dot">•</span>
-      <span class="jo-beat b2">JO</span>
-      <span class="jo-dot">•</span>
-      <span class="jo-beat b3">JO</span>
-      <span class="jo-dot">•</span>
-      <span class="jo-beat b4">JO!</span>
-    </div>
-
-    <!-- Mensaje festivo -->
-    <p class="banner-message font-display font-black text-base sm:text-xl md:text-2xl tracking-tight leading-snug">
-      🎄 <span class="msg-brand">San Parrilla</span> les desea una
-      <span class="msg-highlight">Feliz Navidad</span>
-      y unas <span class="msg-fiestas">felices fiestas</span> 🎁
+    <!-- Mensaje principal elegante (sin emojis) -->
+    <p class="banner-title font-display font-bold text-lg sm:text-2xl tracking-tight leading-snug">
+      <span class="title-brand">San Parrilla</span> les desea una
+      <span class="title-accent">Feliz Navidad</span>
+      y unas <span class="title-soft">felices fiestas</span>
     </p>
+
+    <!-- Ilustración vectorial de cuerpo completo: todos juntos y abrazados -->
+    <div class="scene-wrap w-full max-w-3xl mx-auto">
+      <svg
+        viewBox="0 0 760 190"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="scene-svg w-full h-auto"
+        role="img"
+        aria-label="Papá Noel, un oso polar, dos pingüinos y dos elfos de cuerpo completo juntos celebrando la Navidad"
+      >
+        <!-- Suelo nevado curvo (Vanilla Cream) -->
+        <path
+          d="M0 165 Q190 142 380 156 T760 165 L760 190 L0 190 Z"
+          fill="#f2e8cf"
+          opacity="0.96"
+        />
+        <!-- Línea sutil decorativa sobre la nieve -->
+        <path
+          d="M60 165 Q240 150 380 160 T700 166"
+          stroke="#a7c957"
+          stroke-width="2"
+          opacity="0.45"
+        />
+
+        <!-- Sombra suave conjunta debajo de todo el grupo -->
+        <ellipse cx="380" cy="166" rx="255" ry="11" fill="#386641" opacity="0.22" />
+
+        <!-- Grupo unido que se balancea suavemente al ritmo -->
+        <g class="crew-group">
+          <!-- ========== ELFO IZQUIERDO (x ~ 168) ========== -->
+          <g class="char-bob bob-1">
+            <!-- Piernas -->
+            <rect x="155" y="136" width="8" height="24" rx="4" fill="#386641" />
+            <rect x="171" y="136" width="8" height="24" rx="4" fill="#386641" />
+            <!-- Botas -->
+            <path d="M151 158 Q158 153 165 159 L165 164 L151 164 Z" fill="#bc4749" />
+            <path d="M169 158 Q176 153 183 159 L183 164 L169 164 Z" fill="#bc4749" />
+            <!-- Túnica / Cuerpo -->
+            <path d="M148 102 Q167 96 186 102 L192 140 L142 140 Z" fill="#6a994e" />
+            <rect x="145" y="122" width="44" height="6" rx="2" fill="#386641" />
+            <rect x="163" y="121" width="8" height="8" rx="1.5" fill="#f2e8cf" />
+            <!-- Cuello en picos -->
+            <path d="M150 102 L158 112 L167 104 L176 112 L184 102 Z" fill="#a7c957" />
+            <!-- Brazo izquierdo en la cintura -->
+            <path d="M150 108 Q138 118 144 128" stroke="#6a994e" stroke-width="9" stroke-linecap="round" />
+            <circle cx="144" cy="129" r="5" fill="#f2e8cf" />
+            <!-- Brazo derecho abrazando al pingüino -->
+            <path d="M184 108 Q206 114 222 120" stroke="#6a994e" stroke-width="9" stroke-linecap="round" />
+            <!-- Cabeza -->
+            <circle cx="167" cy="84" r="17" fill="#f2e8cf" />
+            <!-- Orejitas -->
+            <path d="M149 82 L141 78 L149 88 Z" fill="#f2e8cf" />
+            <path d="M185 82 L193 78 L185 88 Z" fill="#f2e8cf" />
+            <!-- Ojos y sonrisa sutil -->
+            <circle cx="161" cy="82" r="2" fill="#386641" />
+            <circle cx="173" cy="82" r="2" fill="#386641" />
+            <path d="M161 89 Q167 94 173 89" stroke="#bc4749" stroke-width="2" stroke-linecap="round" />
+            <!-- Gorro de elfo -->
+            <path d="M149 74 Q166 44 188 74 Z" fill="#386641" />
+            <path d="M174 52 Q188 46 196 58" stroke="#386641" stroke-width="7" stroke-linecap="round" />
+            <circle cx="198" cy="60" r="4.5" fill="#a7c957" />
+            <rect x="147" y="70" width="40" height="7" rx="3.5" fill="#a7c957" />
+          </g>
+
+          <!-- ========== PINGÜINO IZQUIERDO (x ~ 242) ========== -->
+          <g class="char-bob bob-2">
+            <!-- Patitas -->
+            <ellipse cx="232" cy="162" rx="9" ry="4" fill="#bc4749" />
+            <ellipse cx="252" cy="162" rx="9" ry="4" fill="#bc4749" />
+            <!-- Cuerpo completo -->
+            <ellipse cx="242" cy="130" rx="23" ry="33" fill="#386641" />
+            <ellipse cx="242" cy="134" rx="15" ry="25" fill="#f2e8cf" />
+            <!-- Aleta izquierda abrazando al elfo -->
+            <path d="M222 118 Q208 124 202 134" stroke="#386641" stroke-width="9" stroke-linecap="round" />
+            <!-- Aleta derecha hacia Papá Noel -->
+            <path d="M262 118 Q276 122 284 128" stroke="#386641" stroke-width="9" stroke-linecap="round" />
+            <!-- Bufanda elegante -->
+            <path d="M221 106 Q242 114 263 106" stroke="#bc4749" stroke-width="8" stroke-linecap="round" />
+            <path d="M249 110 L254 130" stroke="#bc4749" stroke-width="6" stroke-linecap="round" />
+            <!-- Ojos y pico -->
+            <circle cx="235" cy="96" r="2.2" fill="#f2e8cf" />
+            <circle cx="249" cy="96" r="2.2" fill="#f2e8cf" />
+            <path d="M238 100 L246 100 L242 106 Z" fill="#bc4749" />
+            <!-- Gorrito pequeño -->
+            <path d="M226 84 Q242 62 258 84 Z" fill="#6a994e" />
+            <circle cx="242" cy="64" r="4" fill="#f2e8cf" />
+          </g>
+
+          <!-- ========== PAPÁ NOEL (Centro protagonista, x ~ 346) ========== -->
+          <g class="char-bob bob-santa">
+            <!-- Piernas / Botas -->
+            <rect x="322" y="136" width="18" height="24" rx="6" fill="#bc4749" />
+            <rect x="352" y="136" width="18" height="24" rx="6" fill="#bc4749" />
+            <rect x="316" y="152" width="27" height="13" rx="6" fill="#386641" />
+            <rect x="349" y="152" width="27" height="13" rx="6" fill="#386641" />
+            <!-- Abrigo de cuerpo completo -->
+            <path d="M304 92 Q346 80 388 92 L396 144 Q346 154 296 144 Z" fill="#bc4749" />
+            <!-- Franja vertical blanca del abrigo -->
+            <rect x="339" y="92" width="14" height="54" rx="4" fill="#f2e8cf" />
+            <!-- Ribete inferior -->
+            <rect x="295" y="138" width="102" height="11" rx="5.5" fill="#f2e8cf" />
+            <!-- Cinturón -->
+            <rect x="299" y="118" width="94" height="10" rx="3" fill="#386641" />
+            <rect x="337" y="116" width="18" height="14" rx="2.5" fill="#a7c957" />
+            <rect x="341" y="120" width="10" height="6" rx="1" fill="#386641" />
+            <!-- Brazo izquierdo rodeando al pingüino -->
+            <path d="M308 100 Q282 112 266 122" stroke="#bc4749" stroke-width="14" stroke-linecap="round" />
+            <circle cx="266" cy="122" r="7" fill="#f2e8cf" />
+            <!-- Brazo derecho abrazando al oso polar -->
+            <path d="M384 100 Q412 108 428 118" stroke="#bc4749" stroke-width="14" stroke-linecap="round" />
+            <circle cx="428" cy="118" r="7" fill="#f2e8cf" />
+            <!-- Cabeza -->
+            <circle cx="346" cy="70" r="22" fill="#f2e8cf" />
+            <!-- Barba elegante -->
+            <path d="M322 72 Q320 108 346 112 Q372 108 370 72 Q358 84 346 80 Q334 84 322 72 Z" fill="#f2e8cf" />
+            <!-- Ojos y sonrisa cálida -->
+            <circle cx="338" cy="65" r="2.3" fill="#386641" />
+            <circle cx="354" cy="65" r="2.3" fill="#386641" />
+            <path d="M337 74 Q346 70 355 74" stroke="#f2e8cf" stroke-width="3" stroke-linecap="round" />
+            <path d="M340 76 Q346 82 352 76" stroke="#bc4749" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Mejillas suaves -->
+            <circle cx="332" cy="71" r="3" fill="#bc4749" opacity="0.28" />
+            <circle cx="360" cy="71" r="3" fill="#bc4749" opacity="0.28" />
+            <!-- Gorro de Papá Noel -->
+            <path d="M322 57 Q346 18 374 57 Z" fill="#bc4749" />
+            <path d="M362 36 Q380 34 388 49" stroke="#bc4749" stroke-width="10" stroke-linecap="round" />
+            <circle cx="390" cy="52" r="7" fill="#f2e8cf" />
+            <rect x="319" y="53" width="54" height="10" rx="5" fill="#f2e8cf" />
+          </g>
+
+          <!-- ========== OSO POLAR (x ~ 452) ========== -->
+          <g class="char-bob bob-3">
+            <!-- Patas -->
+            <rect x="424" y="138" width="18" height="26" rx="9" fill="#f2e8cf" stroke="#6a994e" stroke-width="2" />
+            <rect x="460" y="138" width="18" height="26" rx="9" fill="#f2e8cf" stroke="#6a994e" stroke-width="2" />
+            <!-- Cuerpo completo -->
+            <ellipse cx="451" cy="118" rx="34" ry="38" fill="#f2e8cf" stroke="#6a994e" stroke-width="2" />
+            <!-- Brazo izquierdo abrazando a Papá Noel -->
+            <path d="M422 104 Q398 112 384 120" stroke="#f2e8cf" stroke-width="13" stroke-linecap="round" />
+            <!-- Brazo derecho abrazando al pingüino derecho -->
+            <path d="M480 104 Q502 114 514 122" stroke="#f2e8cf" stroke-width="13" stroke-linecap="round" />
+            <!-- Bufanda verde salvia y amarillo verde -->
+            <path d="M423 89 Q451 99 479 89" stroke="#6a994e" stroke-width="10" stroke-linecap="round" />
+            <path d="M466 93 L471 118" stroke="#a7c957" stroke-width="8" stroke-linecap="round" />
+            <!-- Orejitas -->
+            <circle cx="430" cy="54" r="8" fill="#f2e8cf" stroke="#6a994e" stroke-width="2" />
+            <circle cx="472" cy="54" r="8" fill="#f2e8cf" stroke="#6a994e" stroke-width="2" />
+            <!-- Cabeza -->
+            <ellipse cx="451" cy="71" rx="25" ry="22" fill="#f2e8cf" stroke="#6a994e" stroke-width="2" />
+            <!-- Hocico y nariz -->
+            <ellipse cx="451" cy="76" rx="10" ry="7" fill="#ffffff" opacity="0.6" />
+            <circle cx="451" cy="73" r="3.5" fill="#386641" />
+            <path d="M446 79 Q451 83 456 79" stroke="#386641" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Ojos -->
+            <circle cx="441" cy="66" r="2.3" fill="#386641" />
+            <circle cx="461" cy="66" r="2.3" fill="#386641" />
+          </g>
+
+          <!-- ========== PINGÜINO DERECHO (x ~ 526) ========== -->
+          <g class="char-bob bob-4">
+            <!-- Patitas -->
+            <ellipse cx="516" cy="162" rx="9" ry="4" fill="#bc4749" />
+            <ellipse cx="536" cy="162" rx="9" ry="4" fill="#bc4749" />
+            <!-- Cuerpo completo -->
+            <ellipse cx="526" cy="130" rx="23" ry="33" fill="#386641" />
+            <ellipse cx="526" cy="134" rx="15" ry="25" fill="#f2e8cf" />
+            <!-- Aletas abrazando -->
+            <path d="M506 118 Q492 122 484 128" stroke="#386641" stroke-width="9" stroke-linecap="round" />
+            <path d="M546 118 Q560 124 568 132" stroke="#386641" stroke-width="9" stroke-linecap="round" />
+            <!-- Bufanda elegante -->
+            <path d="M505 106 Q526 114 547 106" stroke="#a7c957" stroke-width="8" stroke-linecap="round" />
+            <path d="M518 110 L513 130" stroke="#a7c957" stroke-width="6" stroke-linecap="round" />
+            <!-- Ojos y pico -->
+            <circle cx="519" cy="96" r="2.2" fill="#f2e8cf" />
+            <circle cx="533" cy="96" r="2.2" fill="#f2e8cf" />
+            <path d="M522 100 L530 100 L526 106 Z" fill="#bc4749" />
+            <!-- Gorrito -->
+            <path d="M510 84 Q526 62 542 84 Z" fill="#bc4749" />
+            <circle cx="526" cy="64" r="4" fill="#f2e8cf" />
+          </g>
+
+          <!-- ========== ELFA DERECHA (x ~ 596) ========== -->
+          <g class="char-bob bob-2">
+            <!-- Piernas -->
+            <rect x="583" y="136" width="8" height="24" rx="4" fill="#386641" />
+            <rect x="599" y="136" width="8" height="24" rx="4" fill="#386641" />
+            <!-- Botas -->
+            <path d="M579 158 Q586 153 593 159 L593 164 L579 164 Z" fill="#bc4749" />
+            <path d="M597 158 Q604 153 611 159 L611 164 L597 164 Z" fill="#bc4749" />
+            <!-- Vestido / Túnica -->
+            <path d="M577 102 Q595 96 613 102 L620 142 L570 142 Z" fill="#bc4749" />
+            <rect x="574" y="122" width="42" height="6" rx="2" fill="#386641" />
+            <rect x="591" y="121" width="8" height="8" rx="1.5" fill="#f2e8cf" />
+            <!-- Cuello -->
+            <path d="M578 102 L586 112 L595 104 L604 112 L612 102 Z" fill="#a7c957" />
+            <!-- Brazo izquierdo abrazando al pingüino -->
+            <path d="M578 108 Q558 114 544 120" stroke="#bc4749" stroke-width="9" stroke-linecap="round" />
+            <!-- Brazo derecho -->
+            <path d="M612 108 Q624 118 618 128" stroke="#bc4749" stroke-width="9" stroke-linecap="round" />
+            <circle cx="618" cy="129" r="5" fill="#f2e8cf" />
+            <!-- Cabeza -->
+            <circle cx="595" cy="84" r="17" fill="#f2e8cf" />
+            <!-- Orejitas -->
+            <path d="M577 82 L569 78 L577 88 Z" fill="#f2e8cf" />
+            <path d="M613 82 L621 78 L613 88 Z" fill="#f2e8cf" />
+            <!-- Ojos y sonrisa sutil -->
+            <circle cx="589" cy="82" r="2" fill="#386641" />
+            <circle cx="601" cy="82" r="2" fill="#386641" />
+            <path d="M589 89 Q595 94 601 89" stroke="#bc4749" stroke-width="2" stroke-linecap="round" />
+            <!-- Gorro de elfa -->
+            <path d="M577 74 Q594 44 616 74 Z" fill="#6a994e" />
+            <path d="M586 52 Q574 46 566 58" stroke="#6a994e" stroke-width="7" stroke-linecap="round" />
+            <circle cx="564" cy="60" r="4.5" fill="#f2e8cf" />
+            <rect x="575" y="70" width="40" height="7" rx="3.5" fill="#f2e8cf" />
+          </g>
+        </g>
+      </svg>
+    </div>
   </div>
 </section>
 
@@ -121,302 +279,123 @@
     --blushed-brick: #bc4749;
 
     background:
-      radial-gradient(circle at 12% 20%, rgba(167, 201, 87, 0.25), transparent 42%),
-      radial-gradient(circle at 88% 80%, rgba(188, 71, 73, 0.30), transparent 45%),
-      linear-gradient(120deg, var(--hunter-green) 0%, var(--sage-green) 52%, var(--hunter-green) 100%);
+      radial-gradient(circle at 50% 0%, rgba(167, 201, 87, 0.22), transparent 55%),
+      linear-gradient(180deg, var(--hunter-green) 0%, #2f5737 55%, var(--sage-green) 100%);
     border-bottom-color: var(--blushed-brick);
     padding-top: 8px;
   }
 
-  /* Destellos sutiles */
-  .santa-sparkles {
+  .banner-stars {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    overflow: hidden;
   }
 
-  .sparkle {
-    position: absolute;
-    font-size: 13px;
-    color: var(--vanilla-cream);
-    animation: sparkle-twinkle 1.6s ease-in-out infinite;
+  .tw {
+    animation: star-twinkle 2.8s ease-in-out infinite;
+  }
+  .t2 { animation-delay: 0.9s; }
+  .t3 { animation-delay: 1.8s; }
+
+  @keyframes star-twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.95; }
   }
 
-  .s1 { top: 14%; left: 5%; color: var(--yellow-green); animation-delay: 0s; }
-  .s2 { top: 72%; left: 10%; color: var(--vanilla-cream); animation-delay: 0.4s; }
-  .s3 { top: 16%; right: 6%; color: var(--yellow-green); animation-delay: 0.8s; }
-  .s4 { top: 70%; right: 10%; color: var(--vanilla-cream); animation-delay: 1.2s; }
-  .s5 { top: 12%; left: 26%; color: var(--blushed-brick); animation-delay: 0.2s; }
-  .s6 { top: 12%; right: 26%; color: var(--vanilla-cream); animation-delay: 1.0s; }
-
-  @keyframes sparkle-twinkle {
-    0%, 100% { opacity: 0.35; transform: scale(0.85); }
-    50% { opacity: 1; transform: scale(1.25); }
-  }
-
-  /* Escenario de personajes */
-  .crew-stage {
-    padding-top: 14px;
-    flex-wrap: nowrap;
-  }
-
-  .char-wrap {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    animation: crew-dance 1.6s ease-in-out infinite;
-    transform-origin: center bottom;
-  }
-
-  /* Sincronizados al ritmo de JO (cada 0.4s = 1.6s ciclo) */
-  .char-elf-1     { animation-delay: 0.0s; }
-  .char-penguin-1 { animation-delay: 0.4s; }
-  .char-santa-main { animation-delay: 0.0s; animation-name: santa-dance; }
-  .char-bear      { animation-delay: 0.8s; }
-  .char-penguin-2 { animation-delay: 1.2s; }
-  .char-elf-2     { animation-delay: 0.8s; }
-
-  .char-badge {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 5px 14px rgba(56, 102, 65, 0.45);
-    border: 2.5px solid var(--vanilla-cream);
-    background: var(--vanilla-cream);
-  }
-
-  .char-elf {
-    border-color: var(--yellow-green);
-    background: var(--vanilla-cream);
-  }
-
-  .char-penguin {
-    border-color: var(--vanilla-cream);
-    background: var(--sage-green);
-  }
-
-  .char-polar {
-    border-color: var(--blushed-brick);
-    background: var(--vanilla-cream);
-  }
-
-  .char-santa {
-    width: 62px;
-    height: 62px;
-    border-width: 3px;
-    border-color: var(--yellow-green);
-    background: var(--blushed-brick);
-    box-shadow: 0 6px 18px rgba(56, 102, 65, 0.55), 0 0 0 4px rgba(242, 232, 207, 0.35);
-  }
-
-  .char-emoji {
-    font-size: 26px;
-    line-height: 1;
-  }
-
-  .char-emoji-lg {
-    font-size: 38px;
-    line-height: 1;
-  }
-
-  /* Sonrisa animada al ritmo */
-  .char-smile,
-  .char-smile-lg {
-    position: absolute;
-    bottom: -4px;
-    right: -4px;
-    font-size: 14px;
-    line-height: 1;
-    background: var(--vanilla-cream);
-    border: 1.5px solid var(--hunter-green);
-    border-radius: 9999px;
-    padding: 1px;
-    animation: smile-pulse 1.6s ease-in-out infinite;
-  }
-
-  .char-smile-lg {
-    font-size: 16px;
-    border-color: var(--blushed-brick);
-  }
-
-  .char-label {
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--vanilla-cream);
-    letter-spacing: 0.02em;
-    opacity: 0.92;
-  }
-
-  .char-label-main {
-    color: var(--yellow-green);
-    font-size: 11px;
-  }
-
-  /* Animaciones de baile y sonrisa sincronizadas (1.6s) */
-  @keyframes crew-dance {
-    0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
-    25% { transform: translateY(-7px) rotate(5deg) scale(1.08); }
-    50% { transform: translateY(0) rotate(-5deg) scale(1); }
-    75% { transform: translateY(-6px) rotate(5deg) scale(1.07); }
-  }
-
-  @keyframes santa-dance {
-    0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
-    25% { transform: translateY(-9px) rotate(3deg) scale(1.09); }
-    50% { transform: translateY(0) rotate(-3deg) scale(1.02); }
-    75% { transform: translateY(-8px) rotate(3deg) scale(1.08); }
-  }
-
-  @keyframes smile-pulse {
-    0%, 50%, 100% { transform: scale(1) rotate(0deg); }
-    25% { transform: scale(1.25) rotate(10deg); }
-    75% { transform: scale(1.22) rotate(-8deg); }
-  }
-
-  /* Globo flotante sobre Papá Noel */
-  .jo-bubble {
-    position: absolute;
-    top: -18px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--vanilla-cream);
-    border: 2px solid var(--blushed-brick);
-    border-radius: 9999px;
-    padding: 2px 9px;
-    display: flex;
-    gap: 3px;
-    white-space: nowrap;
-    box-shadow: 0 3px 10px rgba(56, 102, 65, 0.35);
-    z-index: 5;
-  }
-
-  .jo-word {
-    font-size: 11px;
-    font-weight: 900;
-    line-height: 1.1;
-    display: inline-block;
-    animation: jo-pop 1.6s ease-in-out infinite;
-  }
-
-  .jo-1 { color: var(--blushed-brick); animation-delay: 0.0s; }
-  .jo-2 { color: var(--hunter-green); animation-delay: 0.4s; }
-  .jo-3 { color: var(--blushed-brick); animation-delay: 0.8s; }
-  .jo-4 { color: var(--sage-green); animation-delay: 1.2s; }
-
-  @keyframes jo-pop {
-    0%, 30%, 100% { transform: scale(1) translateY(0); }
-    12% { transform: scale(1.35) translateY(-2px); }
-  }
-
-  /* Pastilla rítmica "JO • JO • JO • JO!" */
-  .jo-pill {
+  /* Tipografía elegante "Jo · jo · jo · jo" */
+  .jo-ribbon {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    background: var(--vanilla-cream);
-    border: 2px solid var(--blushed-brick);
+    gap: 8px;
+    padding: 3px 16px;
     border-radius: 9999px;
-    padding: 3px 14px;
-    box-shadow: 0 3px 10px rgba(56, 102, 65, 0.3);
+    background: rgba(242, 232, 207, 0.14);
+    border: 1px solid rgba(242, 232, 207, 0.4);
   }
 
-  .jo-beat {
-    font-weight: 900;
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    color: var(--hunter-green);
+  .jo-item {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--vanilla-cream);
     display: inline-block;
-    animation: jo-beat-anim 1.6s ease-in-out infinite;
+    animation: jo-rhythm 2s ease-in-out infinite;
   }
 
-  .jo-dot {
-    color: var(--sage-green);
-    font-weight: 900;
-    font-size: 12px;
+  .jo-sep {
+    color: var(--yellow-green);
+    font-weight: 700;
   }
 
-  .b1 { animation-delay: 0.0s; }
-  .b2 { animation-delay: 0.4s; }
-  .b3 { animation-delay: 0.8s; }
-  .b4 { animation-delay: 1.2s; color: var(--blushed-brick); }
+  .j1 { animation-delay: 0.0s; }
+  .j2 { animation-delay: 0.3s; }
+  .j3 { animation-delay: 0.6s; }
+  .j4 { animation-delay: 0.9s; }
 
-  @keyframes jo-beat-anim {
-    0%, 30%, 100% { transform: scale(1) translateY(0); color: var(--hunter-green); }
-    12% { transform: scale(1.28) translateY(-2px); color: var(--blushed-brick); }
+  @keyframes jo-rhythm {
+    0%, 40%, 100% { transform: translateY(0); color: var(--vanilla-cream); }
+    18% { transform: translateY(-3px); color: var(--yellow-green); }
   }
 
   /* Mensaje principal */
-  .banner-message {
+  .banner-title {
     color: var(--vanilla-cream);
-    text-shadow: 0 2px 6px rgba(56, 102, 65, 0.55);
+    letter-spacing: -0.01em;
   }
 
-  .msg-brand {
+  .title-brand {
     color: var(--yellow-green);
   }
 
-  .msg-highlight {
+  .title-accent {
     color: var(--vanilla-cream);
-    border-bottom: 3px solid var(--blushed-brick);
+    border-bottom: 2.5px solid var(--blushed-brick);
     padding-bottom: 1px;
   }
 
-  .msg-fiestas {
+  .title-soft {
     color: var(--yellow-green);
   }
 
-  /* Responsivo para móvil */
-  @media (min-width: 640px) {
-    .char-badge {
-      width: 52px;
-      height: 52px;
-    }
-    .char-santa {
-      width: 72px;
-      height: 72px;
-    }
-    .char-emoji {
-      font-size: 31px;
-    }
-    .char-emoji-lg {
-      font-size: 44px;
-    }
+  /* Animación sutil y elegante del grupo completo */
+  .scene-wrap {
+    margin-bottom: -12px;
   }
 
-  @media (max-width: 390px) {
-    .char-label {
-      display: none;
-    }
-    .char-badge {
-      width: 38px;
-      height: 38px;
-    }
-    .char-santa {
-      width: 54px;
-      height: 54px;
-    }
-    .char-emoji {
-      font-size: 22px;
-    }
-    .char-emoji-lg {
-      font-size: 34px;
-    }
+  .crew-group {
+    transform-origin: 380px 160px;
+    animation: gentle-sway 4s ease-in-out infinite;
+  }
+
+  .char-bob {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: soft-bob 2s ease-in-out infinite;
+  }
+
+  .bob-1 { animation-delay: 0.0s; }
+  .bob-2 { animation-delay: 0.3s; }
+  .bob-santa { animation-delay: 0.15s; }
+  .bob-3 { animation-delay: 0.6s; }
+  .bob-4 { animation-delay: 0.9s; }
+
+  @keyframes gentle-sway {
+    0%, 100% { transform: rotate(-0.6deg); }
+    50% { transform: rotate(0.6deg); }
+  }
+
+  @keyframes soft-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sparkle,
-    .char-wrap,
-    .char-smile,
-    .char-smile-lg,
-    .jo-word,
-    .jo-beat {
+    .tw,
+    .jo-item,
+    .crew-group,
+    .char-bob {
       animation: none;
     }
   }
