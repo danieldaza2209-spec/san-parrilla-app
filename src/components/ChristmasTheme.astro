@@ -335,6 +335,34 @@
     letter-spacing: 0.025em;
   }
 
+  /* Corona navideña circular integrada sobre el saludo de Felices Fiestas */
+  .xmas-wreath-wrap {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 10px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.18), 0 0 0 1px rgba(147, 197, 253, 0.55);
+    background: #c2f0ff;
+  }
+
+  @media (min-width: 640px) {
+    .xmas-wreath-wrap {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 12px;
+    }
+  }
+
+  .xmas-wreath-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.08);
+    display: block;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .xmas-bulb,
     .xmas-bulb-v {
@@ -369,9 +397,19 @@
       wrap.appendChild(hat);
     }
 
-    // 2. Insertar badge discreto de "¡Felices Fiestas!" sobre el título principal
+    // 2. Insertar corona navideña circular + badge discreto de "¡Felices Fiestas!" sobre el título principal
     const heroTitle = document.querySelector('main h1');
     if (heroTitle && heroTitle.parentElement && !heroTitle.parentElement.querySelector('.xmas-festive-badge')) {
+      const wreathWrap = document.createElement('div');
+      wreathWrap.className = 'xmas-wreath-wrap';
+      const wreathImg = document.createElement('img');
+      wreathImg.src = '/christmas-wreath.jpg';
+      wreathImg.alt = 'Corona navideña de San Parrilla';
+      wreathImg.className = 'xmas-wreath-img';
+      wreathImg.loading = 'eager';
+      wreathWrap.appendChild(wreathImg);
+      heroTitle.parentElement.insertBefore(wreathWrap, heroTitle);
+
       const badge = document.createElement('div');
       badge.className = 'xmas-festive-badge';
       badge.innerHTML = '<span>🎄</span><span>¡Felices Fiestas!</span><span>❄️</span>';
