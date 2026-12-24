@@ -11,6 +11,7 @@ const isVercel = Boolean(process.env.VERCEL || process.env.AWS_REGION || process
 export const lunchCategories = [
   { id: 'especiales_hoy', name: 'Especiales de Hoy', sort_order: 1 },
   { id: 'desayunos', name: 'Desayunos', icon: '☕', sort_order: 1.5 },
+  { id: 'navidenos', name: 'Platos Navideños', icon: '🎄', sort_order: 1.8 },
   { id: 'fuertes_165', name: 'Platos Fuertes $16.500', sort_order: 2 },
   { id: 'fuertes_175', name: 'Platos Fuertes $17.500', sort_order: 3 },
   { id: 'especiales_21', name: 'Especiales & Parrilladas', sort_order: 4 },
@@ -69,6 +70,14 @@ export const lunchProductList = [
   // Desayunos con recuadro de especificaciones / notas
   { id: 'des-tubo', name: 'Desayuno Tubo', price: 14000, category_id: 'desayunos', description: 'Convenio TuboDrilling con notas y especificaciones.', is_active: 1, is_featured: 1, sort_order: -10, menu_type: 'almuerzo' },
   { id: 'des-personal', name: 'Desayuno Personal', price: 14000, category_id: 'desayunos', description: 'Desayuno personal con notas y especificaciones.', is_active: 1, is_featured: 1, sort_order: -9, menu_type: 'almuerzo' },
+
+  // Platos Navideños ($30.000 - Solo por hoy, sincronizados con Neon IDs 200-205)
+  { id: 'nav-lomo-horno', neon_id: 200, name: 'Lomo al horno (Navideño)', display_name: 'Lomo al horno', price: 30000, category_id: 'navidenos', description: 'Plato navideño especial solo por hoy. Lomo al horno.', is_active: 1, is_featured: 1, sort_order: 0, menu_type: 'almuerzo', special_badge: '🎄 SOLO POR HOY' },
+  { id: 'nav-rollito-pechuga', neon_id: 201, name: 'Rollito de pechuga con jamón y queso (Navideño)', display_name: 'Rollito de pechuga con jamón y queso', price: 30000, category_id: 'navidenos', description: 'Plato navideño especial solo por hoy. Rollito de pechuga relleno de jamón y queso.', is_active: 1, is_featured: 1, sort_order: 1, menu_type: 'almuerzo', special_badge: '🎄 SOLO POR HOY' },
+  { id: 'nav-costillas-bbq', neon_id: 202, name: 'Costillas BBQ (Navideño)', display_name: 'Costillas BBQ', price: 30000, category_id: 'navidenos', description: 'Plato navideño especial solo por hoy. Costillas BBQ.', is_active: 1, is_featured: 1, sort_order: 2, menu_type: 'almuerzo', special_badge: '🎄 SOLO POR HOY' },
+  { id: 'nav-pechuga-tocineta', neon_id: 203, name: 'Pechuga con tocineta y champiñones (Navideño)', display_name: 'Pechuga con tocineta y champiñones', price: 30000, category_id: 'navidenos', description: 'Plato navideño especial solo por hoy. Pechuga con tocineta y champiñones.', is_active: 1, is_featured: 1, sort_order: 3, menu_type: 'almuerzo', special_badge: '🎄 SOLO POR HOY' },
+  { id: 'nav-churrasco', neon_id: 204, name: 'Churrasco (Navideño)', display_name: 'Churrasco', price: 30000, category_id: 'navidenos', description: 'Plato navideño especial solo por hoy. Churrasco.', is_active: 1, is_featured: 1, sort_order: 4, menu_type: 'almuerzo', special_badge: '🎄 SOLO POR HOY' },
+  { id: 'nav-pechuga-maiz', neon_id: 205, name: 'Pechuga gratinada con maíz (Navideño)', display_name: 'Pechuga gratinada con maíz', price: 30000, category_id: 'navidenos', description: 'Plato navideño especial solo por hoy. Pechuga gratinada con maíz.', is_active: 1, is_featured: 1, sort_order: 5, menu_type: 'almuerzo', special_badge: '🎄 SOLO POR HOY' },
 
   // $16.500
   { id: 't1-0', name: 'Milanesa de pollo', price: 16500, category_id: 'fuertes_165', description: 'Incluye sopa del día, principio y acompañamiento a elección.', is_active: 1, is_featured: 0, sort_order: 0 },
@@ -413,6 +422,8 @@ const metaById = new Map(
       has_flavor: p.has_flavor || 0,
       special_badge: p.special_badge || '',
       tipo_producto: p.tipo_producto || (esCombo(p) ? 'combo' : 'estandar'),
+      neon_id: p.neon_id ?? null,
+      display_name: p.display_name || '',
     },
   ])
 );
@@ -739,6 +750,8 @@ function enrichProductRow(row) {
     menu_type: row.menu_type || meta?.menu_type,
     has_flavor: row.has_flavor ?? meta?.has_flavor,
     special_badge: row.special_badge || meta?.special_badge || undefined,
+    neon_id: row.neon_id ?? meta?.neon_id ?? undefined,
+    display_name: row.display_name || meta?.display_name || undefined,
   };
 }
 

@@ -413,6 +413,7 @@ const labelClass = 'block text-sm font-semibold text-parrilla-ivory mb-1.5';
       const isFixed = isFixedGarnishDish(raw.name);
       const item = {
         id: typeof raw.id === 'string' ? raw.id : `${Date.now()}${Math.random().toString(36).slice(2, 9)}`,
+        neonId: Number.isInteger(Number(raw.neonId)) && Number(raw.neonId) > 0 ? Number(raw.neonId) : null,
         name: raw.name,
         price: raw.price,
         tipo_producto: isComboDish ? 'combo' : 'estandar',
@@ -568,13 +569,15 @@ const labelClass = 'block text-sm font-semibold text-parrilla-ivory mb-1.5';
     // ==========================================
     const isToGo = () => serviceSelect.value === 'Domicilio' || serviceSelect.value === 'Recoger';
 
-    function addToCart(name, price, customizable) {
+    function addToCart(name, price, customizable, neonId = null) {
       const soupDefault = specials.sopa ? `Con Sopa (${specials.sopa})` : 'Con Sopa';
       const isComboDish = esCombo(name);
       const isFixed = isFixedGarnishDish(name);
       const proteinOpts = isComboDish ? getComboProteinOptions(name) : [];
+      const parsedNeonId = Number.isInteger(Number(neonId)) && Number(neonId) > 0 ? Number(neonId) : null;
       cart.push({
         id: `${Date.now()}${Math.random().toString(36).slice(2, 9)}`,
+        neonId: parsedNeonId,
         name,
         price,
         tipo_producto: isComboDish ? 'combo' : 'estandar',
@@ -850,8 +853,9 @@ const labelClass = 'block text-sm font-semibold text-parrilla-ivory mb-1.5';
       if (Number.isNaN(price)) return;
       const name = btn.dataset.name || 'Plato';
       const customizable = btn.dataset.customizable === 'true';
+      const neonId = btn.dataset.neonId ? parseInt(btn.dataset.neonId, 10) : null;
 
-      addToCart(name, price, customizable);
+      addToCart(name, price, customizable, neonId);
       animateAddButton(btn);
       showCartToast(name);
     });
@@ -995,7 +999,9 @@ const labelClass = 'block text-sm font-semibold text-parrilla-ivory mb-1.5';
               sideNotes = item.notes.trim();
             }
             return {
-              plato_id: 1,
+              plato_id: Number.isInteger(item.neonId) && item.neonId > 0 ? item.neonId : 1,
+              nombre_plato: item.name,
+              precio_unitario: Number(item.price || 0),
               cantidad: 1,
               notas_item: `${item.name}${sideNotes ? ' - ' + sideNotes : ''}`
             };

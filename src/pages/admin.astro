@@ -1530,6 +1530,22 @@ const formatPrice = (val) => {
     // Definición de grupos especiales de Convenios y Otros
     const ADMIN_SPECIAL_GROUP_DEFS = [
       {
+        key: 'PLATOS_NAVIDENOS',
+        family: 'ALMUERZOS',
+        title: '🎄 Platos Navideños ($30.000 — Solo por Hoy)',
+        subtitle: 'Lomo al horno, Rollito de pechuga, Costillas BBQ, Pechuga con tocineta y champiñones, Churrasco y Pechuga gratinada con maíz',
+        badgeColor: 'bg-red-700 text-white',
+        representativePrice: 30000,
+        names: [
+          'Lomo al horno (Navideño)',
+          'Rollito de pechuga con jamón y queso (Navideño)',
+          'Costillas BBQ (Navideño)',
+          'Pechuga con tocineta y champiñones (Navideño)',
+          'Churrasco (Navideño)',
+          'Pechuga gratinada con maíz (Navideño)'
+        ]
+      },
+      {
         key: 'CONV_CLINICA_DIETAS',
         family: 'CONVENIOS',
         title: '🏥 Dietas Hospitalarias - Clínica Primero de Mayo (Pacientes)',
@@ -1614,13 +1630,14 @@ const formatPrice = (val) => {
       const assignedIds = new Set();
       const blocks = [];
 
-      // 1. Asignar bloques especiales fijos (Convenios y Picadas/Bebidas Almuerzo)
+      // 1. Asignar bloques especiales fijos (Platos Navideños, Convenios y Picadas/Bebidas Almuerzo)
       for (const def of ADMIN_SPECIAL_GROUP_DEFS) {
         const normTargets = new Set(def.names.map(normDishText));
         const items = platos.filter(p => {
           if (assignedIds.has(p.id)) return false;
           const n = normDishText(p.nombre);
           if (normTargets.has(n)) return true;
+          if (def.key === 'PLATOS_NAVIDENOS' && (Number(p.categoria_id) === 19 || n.includes('(navideno)'))) return true;
           if (def.key === 'CONV_CLINICA_DIETAS' && (n.includes('clinica') || n.includes('hipo'))) return true;
           return false;
         });

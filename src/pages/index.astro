@@ -159,12 +159,17 @@ const dailySpecials = {
 // Picadas y bebidas se agregan tal cual, sin esas opciones.
 const customizableCategories = new Set(['especiales_hoy', 'fuertes_165', 'fuertes_175', 'especiales_21']);
 
+// Platos Navideños visibles solo el 24 de diciembre de 2026 (hora Colombia) + disponibilidad en vivo en Neon DB
+const colombiaToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
+const showChristmasDishesToday = colombiaToday === '2026-12-24';
+
 // Separación limpia: Almuerzos (Día) vs Comidas Rápidas (Noche)
 // En la carta pública excluimos desayunos y convenios institucionales
 const lunchProducts = products.filter(
   (p) => !p.id.startsWith('rap-') &&
          p.menu_type !== 'rapidas' &&
          p.category_id !== 'desayunos' &&
+         (showChristmasDishesToday || p.category_id !== 'navidenos') &&
          !p.name.toLowerCase().includes('desayuno')
 );
 const rapidasProducts = products.filter((p) => p.id.startsWith('rap-') || p.menu_type === 'rapidas');

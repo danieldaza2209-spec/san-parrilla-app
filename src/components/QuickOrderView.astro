@@ -6,7 +6,9 @@
  */
 interface Product {
   id: string;
+  neon_id?: number;
   name: string;
+  display_name?: string;
   price: number;
   category_id: string;
   description?: string;
@@ -41,7 +43,7 @@ const formatPrice = (val: number) =>
   new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(val);
 
 // Agrupar platos fuertes por rango de precio ($16.500, $17.500, $18.000, $21.000, $22.000, $23.000, $27.500, $33.000)
-const mainDishes = products.filter((p) => customizableCategories.has(p.category_id));
+const mainDishes = products.filter((p) => customizableCategories.has(p.category_id) && p.category_id !== 'navidenos');
 const priceLevels = Array.from(new Set(mainDishes.map((p) => p.price))).sort((a, b) => a - b);
 
 const priceColumns = priceLevels.map((price) => {
@@ -59,6 +61,7 @@ const priceColumns = priceLevels.map((price) => {
   };
 });
 
+const navidenos = products.filter((p) => p.category_id === 'navidenos');
 const picadas = products.filter((p) => p.category_id === 'picadas');
 const bebidas = products.filter((p) => p.category_id === 'bebidas');
 const desayunos = showDesayunos
@@ -156,6 +159,64 @@ const desayunos = showDesayunos
         Selecciona tu plato fuerte. Los precios corresponden a la categoría de la proteína elegida.
       </p>
     </div>
+
+    <!-- Recuadro completo destacado: Platos Navideños (Solo por hoy) -->
+    {navidenos.length > 0 && (
+      <div class="px-1 sm:px-2" data-navidenos-box>
+        <div class="bg-white rounded-xl sm:rounded-2xl border-2 border-red-200 border-t-4 border-t-red-600 p-3.5 sm:p-6 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-red-100 pb-3 mb-3 text-center sm:text-left">
+            <div>
+              <span class="inline-flex items-center gap-1 bg-red-600 text-white text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5 shadow-2xs">
+                <span>🎄</span>
+                <span>EDICIÓN ESPECIAL • SOLO POR HOY</span>
+              </span>
+              <h3 class="font-display font-black text-lg sm:text-2xl text-red-700 leading-tight">
+                Platos Navideños
+              </h3>
+            </div>
+            <div class="inline-flex items-center justify-center sm:justify-end">
+              <span class="font-display font-black text-xl sm:text-3xl text-parrilla-gold tracking-tight bg-orange-50 border border-orange-200 px-3.5 py-1 rounded-xl">
+                {formatPrice(navidenos[0]?.price || 30000)}
+              </span>
+            </div>
+          </div>
+
+          <ul data-navidenos-list class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+            {navidenos.map((item) => {
+              const cleanLabel = item.display_name || item.name.replace(/\s*\(Navideño\)\s*$/i, '');
+              return (
+                <li class="py-2 sm:py-2.5 flex items-center justify-between gap-2 border-b border-red-50 last:border-b-0">
+                  <div class="min-w-0 flex-1">
+                    <span class="text-xs sm:text-sm font-bold text-parrilla-ivory leading-tight block">
+                      {cleanLabel}
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2 flex-shrink-0">
+                    <span class="font-display font-bold text-xs sm:text-base text-parrilla-gold">
+                      {formatPrice(item.price)}
+                    </span>
+                    <button
+                      type="button"
+                      data-id={item.id}
+                      data-neon-id={item.neon_id || ''}
+                      data-name={item.name}
+                      data-price={item.price}
+                      data-cat="navidenos"
+                      data-menu="almuerzo"
+                      data-customizable="true"
+                      aria-label={`Agregar ${cleanLabel} al pedido`}
+                      class="btn-add-cart w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-red-600 hover:bg-red-700 text-white border border-red-600 flex items-center justify-center transition active:scale-90 cursor-pointer shadow-2xs"
+                    >
+                      <i data-lucide="plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    )}
 
     <div class="grid grid-cols-2 gap-2.5 sm:gap-5 px-1 sm:px-2 items-start">
       {priceColumns.map((col) => (
@@ -707,6 +768,7 @@ const desayunos = showDesayunos
     function isMainLunchDishCandidate(p) {
       const key = normDishKey(p.nombre || p.name);
       if (!key) return false;
+      if (Number(p.categoria_id) === 19 || key.includes('(navideno)') || key.includes('navideno')) return false;
       if (CALIBRATED_BEVERAGES_MAP.has(key)) return false;
       if (key.includes('patacon con hogao')) return false;
       if (key.includes('clinica') || key.includes('hipo') || key.includes('desayuno') || key.includes('terpel') || key.includes('tubo')) return false;
@@ -957,6 +1019,13 @@ const desayunos = showDesayunos
             if (visibleSpecialRows.length === 0) {
               specialBox.style.display = 'none';
             }
+          }
+          const navBox = btn.closest('[data-navidenos-box]');
+          if (navBox) {
+            const visibleNavRows = Array.from(navBox.querySelectorAll('[data-navidenos-list] > li')).filter(
+              (liEl) => liEl.style.display !== 'none'
+            );
+            navBox.style.display = visibleNavRows.length === 0 ? 'none' : '';
           }
         }
 
