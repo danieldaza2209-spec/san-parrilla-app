@@ -69,7 +69,7 @@ const searchableCatalog = allPosProducts.map((p) => ({
   menu_type: p.menu_type || (p.id.startsWith('rap-') ? 'rapidas' : p.id.startsWith('conv-') ? 'convenios' : 'almuerzo'),
   description: p.description || '',
   special_badge: p.special_badge || '',
-  customizable: customizableCategories.has(p.category_id) || p.category_id === 'navidenos',
+  customizable: customizableCategories.has(p.category_id),
 }));
 ---
 
